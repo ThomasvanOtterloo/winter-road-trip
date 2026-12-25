@@ -24,11 +24,15 @@ nav a, .map { border-radius: 10px; padding: 8px 11px; background: var(--paper); 
 a:hover { text-decoration: underline; }
 section { margin-bottom: 27px; }
 details { border: 1px solid var(--line); border-radius: 14px; margin: 8px 0; background: var(--paper); }
-summary { min-height: 64px; display: flex; gap: 11px; align-items: center; padding: 10px 12px; cursor: pointer; font-weight: 700; list-style: none; }
+summary { min-height: 64px; display: grid; grid-template-columns: 43px minmax(0, 1fr) max-content; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; cursor: pointer; font-weight: 700; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; margin-left: auto; color: var(--rose); font-size: 1.24rem; }
-details[open] > summary::after { content: '−'; }
-summary time { flex: 0 0 43px; border-radius: 9px; color: var(--rose); background: var(--soft); text-align: center; padding: 4px; line-height: 1.15; }
+summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.day-toggle { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 76px; padding: 6px 8px; border-radius: 8px; color: var(--rose); background: var(--soft); font-size: .8rem; }
+.day-toggle::after { content: ''; width: 7px; height: 7px; margin-top: -3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.hide-day, details[open] > summary .show-day { display: none; }
+details[open] > summary .hide-day { display: inline; }
+details[open] > summary .day-toggle::after { margin-top: 3px; transform: rotate(225deg); }
+summary time { border-radius: 9px; color: var(--rose); background: var(--soft); text-align: center; padding: 4px; line-height: 1.15; }
 summary time span { display: block; font-size: .7rem; }
 summary time b { font-size: 1.02rem; }
 .day { padding: 0 14px 14px; }
@@ -45,20 +49,28 @@ ul { margin: 0; padding-left: 20px; }
   <header class="hero">
     <p>26 Dec – 3 Jan · Netherlands, Belgium &amp; France</p>
     <h1>Our Winter <em>Road Trip</em></h1>
-    <p class="read-only">Public itinerary · Read only</p>
+    <p class="read-only">Tap a day for stops and Google Maps directions.</p>
   </header>
   <nav aria-label="Trip chapters"><a href="#home-to-paris">Belgium to Paris</a><a href="#paris-and-disney">Paris &amp; Disney</a><a href="#road-trip-home">Return trip</a></nav>
   <section id="home-to-paris" aria-labelledby="home-to-paris-heading">
     <h2 id="home-to-paris-heading">Belgium to Paris</h2>
-    <details id="dec-26" open>
-  <summary><time datetime="2026-12-26"><span>Dec</span><b>26</b></time><span>Givet, France</span></summary>
+    <details id="dec-26">
+  <summary>
+    <time datetime="2026-12-26"><span>Dec</span><b>26</b></time>
+    <span>Givet, France</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Grottes+de+Hotton%2C+Chemin+du+Sp%C3%A9l%C3%A9o-Club+1%2C+Hotton%2C+Belgium">Hotton Caves</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Domaine+des+Grottes+de+Han%2C+Han-sur-Lesse%2C+Belgium">Grottes de Han</a> · Optional</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Place+aux+Foires%2C+Durbuy%2C+Belgium">Durbuy Christmas Market</a></li></ul>
     <h3>Estimated driving</h3><ul class="legs"><li><span>Molenschot → Hotton Caves</span><strong>~2h 35m</strong></li><li><span>Hotton Caves → Durbuy</span><strong>~20m</strong></li><li><span>Durbuy → Givet</span><strong>~1h</strong></li></ul>
     <h3>Google Maps routes</h3><div class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Molenschot+town+centre%2C+Netherlands&amp;destination=Givet%2C+France&amp;travelmode=driving&amp;waypoints=Grottes+de+Hotton%2C+Chemin+du+Sp%C3%A9l%C3%A9o-Club+1%2C+Hotton%2C+Belgium%7CPlace+aux+Foires%2C+Durbuy%2C+Belgium">To Givet via Hotton and Durbuy <span aria-hidden="true">↗</span></a><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Molenschot+town+centre%2C+Netherlands&amp;destination=Givet%2C+France&amp;travelmode=driving&amp;waypoints=Grottes+de+Hotton%2C+Chemin+du+Sp%C3%A9l%C3%A9o-Club+1%2C+Hotton%2C+Belgium%7CDomaine+des+Grottes+de+Han%2C+Han-sur-Lesse%2C+Belgium%7CPlace+aux+Foires%2C+Durbuy%2C+Belgium">To Givet with optional Grottes de Han <span aria-hidden="true">↗</span></a></div>
   </div>
 </details><details id="dec-27">
-  <summary><time datetime="2026-12-27"><span>Dec</span><b>27</b></time><span>Nogent-sur-Marne &amp; Paris</span></summary>
+  <summary>
+    <time datetime="2026-12-27"><span>Dec</span><b>27</b></time>
+    <span>Nogent-sur-Marne &amp; Paris</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau+de+Vincennes%2C+France">Château de Vincennes</a></li></ul>
     <h3>Estimated driving</h3><ul class="legs"><li><span>Givet → Nogent-sur-Marne</span><strong>~3h 20m</strong></li></ul>
@@ -68,28 +80,44 @@ ul { margin: 0; padding-left: 20px; }
   </section><section id="paris-and-disney" aria-labelledby="paris-and-disney-heading">
     <h2 id="paris-and-disney-heading">Paris &amp; Disney</h2>
     <details id="dec-28">
-  <summary><time datetime="2026-12-28"><span>Dec</span><b>28</b></time><span>Nogent-sur-Marne &amp; Paris</span></summary>
+  <summary>
+    <time datetime="2026-12-28"><span>Dec</span><b>28</b></time>
+    <span>Nogent-sur-Marne &amp; Paris</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Louvre+Pyramid%2C+Paris">Louvre</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Notre-Dame+de+Paris">Notre-Dame &amp; Île de la Cité</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jardin+des+Tuileries%2C+Paris">Tuileries Christmas Market</a></li></ul>
     
     
   </div>
 </details><details id="dec-29">
-  <summary><time datetime="2026-12-29"><span>Dec</span><b>29</b></time><span>Nogent-sur-Marne &amp; Paris</span></summary>
+  <summary>
+    <time datetime="2026-12-29"><span>Dec</span><b>29</b></time>
+    <span>Nogent-sur-Marne &amp; Paris</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Basilique+du+Sacr%C3%A9-C%C5%93ur+de+Montmartre%2C+Paris">Montmartre &amp; Sacré-Cœur</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Place+du+Trocad%C3%A9ro%2C+Paris">Trocadéro &amp; Eiffel Tower views</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bateaux+Parisiens%2C+Paris">Seine cruise</a></li></ul>
     
     
   </div>
 </details><details id="dec-30">
-  <summary><time datetime="2026-12-30"><span>Dec</span><b>30</b></time><span>Disneyland Paris</span></summary>
+  <summary>
+    <time datetime="2026-12-30"><span>Dec</span><b>30</b></time>
+    <span>Disneyland Paris</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Disney+Adventure+World%2C+Chessy%2C+France">Disney Adventure World &amp; World of Frozen</a></li></ul>
     <h3>Estimated driving</h3><ul class="legs"><li><span>Nogent-sur-Marne → Disneyland</span><strong>~25m</strong></li></ul>
     <h3>Google Maps routes</h3><div class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gare+de+Nogent-sur-Marne+RER%2C+France&amp;destination=Disneyland+Paris%2C+France&amp;travelmode=driving">Nogent-sur-Marne to Disneyland <span aria-hidden="true">↗</span></a></div>
   </div>
 </details><details id="dec-31">
-  <summary><time datetime="2026-12-31"><span>Dec</span><b>31</b></time><span>Disneyland Paris</span></summary>
+  <summary>
+    <time datetime="2026-12-31"><span>Dec</span><b>31</b></time>
+    <span>Disneyland Paris</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Disneyland+Park%2C+Chessy%2C+France">Disneyland Park</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Disneyland+Park%2C+Chessy%2C+France">New Year’s Eve at Disneyland</a></li></ul>
     <h3>Estimated driving</h3><ul class="legs"><li><span>Disneyland → Torcy</span><strong>~20m</strong></li></ul>
@@ -99,21 +127,33 @@ ul { margin: 0; padding-left: 20px; }
   </section><section id="road-trip-home" aria-labelledby="road-trip-home-heading">
     <h2 id="road-trip-home-heading">Return trip</h2>
     <details id="jan-01">
-  <summary><time datetime="2027-01-01"><span>Jan</span><b>1</b></time><span>Reims, France</span></summary>
+  <summary>
+    <time datetime="2027-01-01"><span>Jan</span><b>1</b></time>
+    <span>Reims, France</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cath%C3%A9drale+Notre-Dame+de+Reims%2C+France">Reims cathedral &amp; city stroll</a> · Tentative</li></ul>
     <h3>Estimated driving</h3><ul class="legs"><li><span>Torcy → Reims</span><strong>~1h 20m</strong></li></ul>
     <h3>Google Maps routes</h3><div class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Torcy%2C+France&amp;destination=Reims%2C+France&amp;travelmode=driving">Torcy to Reims <span aria-hidden="true">↗</span></a></div>
   </div>
 </details><details id="jan-02">
-  <summary><time datetime="2027-01-02"><span>Jan</span><b>2</b></time><span>Dinant, Belgium</span></summary>
+  <summary>
+    <time datetime="2027-01-02"><span>Jan</span><b>2</b></time>
+    <span>Dinant, Belgium</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Dinant%2C+Belgium">Dinant &amp; the Meuse</a> · Tentative</li></ul>
     <h3>Estimated driving</h3><ul class="legs"><li><span>Reims → Dinant</span><strong>~2h 5m</strong></li></ul>
     <h3>Google Maps routes</h3><div class="maps"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Reims%2C+France&amp;destination=Dinant%2C+Belgium&amp;travelmode=driving">Reims to Dinant <span aria-hidden="true">↗</span></a></div>
   </div>
 </details><details id="jan-03">
-  <summary><time datetime="2027-01-03"><span>Jan</span><b>3</b></time><span>Valkenburg &amp; Molenschot</span></summary>
+  <summary>
+    <time datetime="2027-01-03"><span>Jan</span><b>3</b></time>
+    <span>Valkenburg &amp; Molenschot</span>
+    <span class="day-toggle" aria-hidden="true"><span class="show-day">Details</span><span class="hide-day">Hide</span></span>
+  </summary>
   <div class="day">
     <h3>Places to visit</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=MergelRijk%2C+Valkenburg%2C+Netherlands">MergelRijk Christmas caves</a> · Tentative</li></ul>
     <h3>Estimated driving</h3><ul class="legs"><li><span>Dinant → Valkenburg</span><strong>~1h 35m</strong></li><li><span>Valkenburg → Molenschot</span><strong>~1h 55m</strong></li></ul>
